@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoDi – notifikačný displej</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f2f2f7; --card:#fff; --text:#1c1c1e; --sub:#6e6e73; --accent:#0a84ff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#000; --card:#1c1c1e; --text:#f2f2f7; --sub:#98989f; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:32px 20px 48px; }
+  h1 { font-size:34px; margin:0 0 4px; }
+  .lead { color:var(--sub); margin:0 0 28px; }
+  .btn { display:block; text-align:center; background:var(--accent); color:#fff; text-decoration:none; font-weight:600;
+         padding:16px; border-radius:14px; font-size:19px; }
+  .note { color:var(--sub); font-size:14px; text-align:center; margin:10px 0 32px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--sub); font-weight:500; margin:28px 0 8px 16px; }
+  ol { background:var(--card); border-radius:14px; margin:0; padding:14px 18px 14px 40px; }
+  li { margin:8px 0; }
+  b { font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>NoDi</h1>
+  <p class="lead">Appka pre notifikačný displej: hovory, SMS a upozornenia z telefónu na malom displeji.</p>
+
+  <a class="btn" href="https://github.com/Boromir369/nodi/releases/latest/download/NoDi.apk">Stiahnuť appku NoDi</a>
+  <p class="note">Pre telefóny s Androidom 8 a novším. Appka nie je v Obchode Google Play.</p>
+
+  <h2>Inštalácia</h2>
+  <ol>
+    <li>Ťukni na <b>Stiahnuť appku NoDi</b>.</li>
+    <li>Po stiahnutí ťukni na súbor <b>NoDi.apk</b> (v upozornení alebo v priečinku Stiahnuté súbory).</li>
+    <li>Ak telefón napíše, že inštalácia z tohto zdroja nie je povolená, ťukni na <b>Nastavenia</b>, zapni <b>Povoliť z tohto zdroja</b> a vráť sa späť.</li>
+    <li>Ťukni na <b>Inštalovať</b>. Ak sa objaví varovanie Play Protect, ťukni na <b>Ďalšie podrobnosti</b> → <b>Napriek tomu inštalovať</b>.</li>
+    <li>Otvor appku <b>NoDi</b>, sprievodca ťa prevedie nastavením.</li>
+  </ol>
+
+  <h2>Spárovanie displeja</h2>
+  <ol>
+    <li>Zapoj displej do USB. Nový displej ukáže <b>KROK 1 z 2</b>.</li>
+    <li>V appke ťukni na <b>Hľadať displej</b> a vyber ho.</li>
+    <li>Displej ukáže kód (<b>KROK 2 z 2</b>). Zadaj ho v okne, ktoré otvorí telefón.</li>
+  </ol>
+</main>
+</body>
+</html>
