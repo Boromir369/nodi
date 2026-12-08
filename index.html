@@ -25,6 +25,7 @@
   summary { font-weight:600; cursor:pointer; }
   details p, details ul { margin:8px 0; }
   details ul { padding-left:20px; }
+  .upd { background:var(--card); border-radius:14px; padding:14px 18px; margin:0 0 16px; font-weight:600; text-align:center; }
 </style>
 </head>
 <body>
@@ -33,6 +34,7 @@
   <h1>NoDi</h1>
   <p class="lead">Appka pre notifikačný displej: hovory, SMS a upozornenia z telefónu na malom displeji.</p>
 
+  <p class="upd" data-upd hidden></p>
   <a class="btn" href="NoDi.apk" download>Stiahnuť appku NoDi</a>
   <p class="note">Pre telefóny s Androidom 8 a novším. Appka nie je v Obchode Google Play.</p>
 
@@ -67,6 +69,7 @@
   <h1>NoDi</h1>
   <p class="lead">The app for the notification display: calls, SMS and notifications from your phone on a small display.</p>
 
+  <p class="upd" data-upd hidden></p>
   <a class="btn" href="NoDi.apk" download>Download the NoDi app</a>
   <p class="note">For phones with Android 8 or newer. The app is not on Google Play.</p>
 
@@ -104,8 +107,27 @@
     document.documentElement.lang = l;
     document.title = l === 'sk' ? 'NoDi – notifikačný displej' : 'NoDi – notification display';
   }
+  const q = new URLSearchParams(location.search);
   const pref = (navigator.languages || [navigator.language || 'en']).map(x => x.slice(0, 2));
-  show(pref.find(x => x === 'sk' || x === 'cs') ? 'sk' : 'en');
+  const qlang = q.get('lang');
+  show(qlang === 'sk' || qlang === 'en' ? qlang : pref.find(x => x === 'sk' || x === 'cs') ? 'sk' : 'en');
+
+  // Kontrola aktualizácie: appka otvorí stránku s ?v=<svoja verzia>.
+  // PRI VYDANÍ NOVEJ APPKY zmeň LATEST na verziu súboru NoDi.apk.
+  const LATEST = '1.2.0';
+  const num = v => v.split('.').reduce((a, x) => a * 1000 + Number(x), 0);
+  const v = q.get('v');
+  if (v && /^\d+\.\d+\.\d+$/.test(v)) {
+    const isNew = num(LATEST) > num(v);
+    document.querySelectorAll('[data-upd]').forEach(p => {
+      const sk = p.closest('main').dataset.lang === 'sk';
+      p.textContent = isNew
+        ? (sk ? `Je nová verzia ${LATEST} (máš ${v}). Stiahni ju a nainštaluj cez starú, nastavenia ostanú.` : `New version ${LATEST} is available (you have ${v}). Download it and install it over the old one, your settings stay.`)
+        : (sk ? `Máš najnovšiu verziu (${v}).` : `You have the latest version (${v}).`);
+      p.style.color = isNew ? 'var(--accent)' : 'var(--sub)';
+      p.hidden = false;
+    });
+  }
   document.querySelectorAll('[data-set]').forEach(a => a.onclick = e => { e.preventDefault(); show(a.dataset.set); });
 </script>
 </body>
