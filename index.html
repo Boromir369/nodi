@@ -4,120 +4,207 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NoDi – notifikačný displej</title>
-<style>
-  :root { color-scheme: light dark; --bg:#f2f2f7; --card:#fff; --text:#1c1c1e; --sub:#6e6e73; --accent:#0a84ff; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#000; --card:#1c1c1e; --text:#f2f2f7; --sub:#98989f; } }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width:560px; margin:0 auto; padding:32px 20px 48px; }
-  h1 { font-size:34px; margin:0 0 4px; }
-  .lead { color:var(--sub); margin:0 0 28px; }
-  .btn { display:block; text-align:center; background:var(--accent); color:#fff; text-decoration:none; font-weight:600;
-         padding:16px; border-radius:14px; font-size:19px; }
-  .note { color:var(--sub); font-size:14px; text-align:center; margin:10px 0 32px; }
-  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--sub); font-weight:500; margin:28px 0 8px 16px; }
-  ol { background:var(--card); border-radius:14px; margin:0; padding:14px 18px 14px 40px; }
-  li { margin:8px 0; }
-  b { font-weight:600; }
-  .lang { max-width:560px; margin:0 auto; padding:16px 20px 0; text-align:right; font-size:14px; }
-  .lang a { color:var(--accent); text-decoration:none; }
-  details { background:var(--card); border-radius:14px; margin:12px 0 0; padding:12px 18px; }
-  summary { font-weight:600; cursor:pointer; }
-  details p, details ul { margin:8px 0; }
-  details ul { padding-left:20px; }
-  .doc { display:block; background:var(--card); border-radius:14px; padding:14px 18px; margin:28px 0 0; color:var(--accent); text-decoration:none; font-weight:600; }
-  .doc span { display:block; color:var(--sub); font-weight:400; font-size:14px; }
-  .upd { background:var(--card); border-radius:14px; padding:14px 18px; margin:0 0 16px; font-weight:600; text-align:center; }
-</style>
+<meta name="description" content="Malý displej na stole ukáže, kto volá a kto píše. Pre telefóny s Androidom.">
+<meta property="og:title" content="NoDi – notifikačný displej">
+<meta property="og:description" content="Malý displej na stole ukáže, kto volá a kto píše. Pre telefóny s Androidom.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<nav class="lang"><a href="#" data-set="sk">Slovensky</a> · <a href="#" data-set="en">English</a></nav>
-<main lang="sk" data-lang="sk">
-  <h1>NoDi</h1>
-  <p class="lead">Appka pre notifikačný displej: hovory, SMS a upozornenia z telefónu na malom displeji.</p>
+<div data-lang="sk" lang="sk" data-title="NoDi – notifikačný displej">
+<header class="top">
+  <a class="logo" href="index.html" data-in><img src="icon.svg" alt="">NoDi</a>
+  <a href="pomoc.html" data-in>Pomoc</a>
+  <a href="sukromie.html" data-in>Súkromie</a>
+  <a href="?lang=en" data-set="en" lang="en">English</a>
+</header>
+<p class="upd" data-upd hidden></p>
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Upozornenia na&nbsp;pohľad.</h1>
+      <p class="lead">Malý displej na stole ukáže, kto volá a&nbsp;kto píše. Telefón môže ostať vo vrecku.</p>
+      <a class="button" href="NoDi.apk" download>Stiahnuť appku NoDi</a>
+      <p class="small sub">Verzia <span data-latest></span> pre Android 8 a&nbsp;novší.<br><a href="pomoc.html#instalacia" data-in>Ako appku nainštalovať</a></p>
+    </div>
+    <div class="hero-demo">
+      <div class="board" data-board="img/sk/call.png"><img src="img/sk/call.png" alt="Hovor: Červený rám bliká, kým telefón zvoní."></div>
+      <div class="pick">
+        <p class="sub" aria-live="polite">Červený rám bliká, kým telefón zvoní.</p>
+        <div role="group" aria-label="Vyskúšaj, čo displej ukáže">
+          <button type="button" data-img="call" data-say="Červený rám bliká, kým telefón zvoní." aria-pressed="true" style="--dot:#38D66B">Hovor</button>
+          <button type="button" data-img="missed" data-say="Počká na displeji. Ako dlho, nastavíš v appke." aria-pressed="false" style="--dot:#FF4D4D">Zmeškaný hovor</button>
+          <button type="button" data-img="whatsapp" data-say="Každá appka má svoju farbu." aria-pressed="false" style="--dot:#25A366">WhatsApp</button>
+          <button type="button" data-img="sms" data-say="Vidíš, kto ti napísal." aria-pressed="false" style="--dot:#4A9DFF">SMS</button>
+          <button type="button" data-img="email" data-say="Odosielateľ a predmet, napríklad z Gmailu." aria-pressed="false" style="--dot:#F5A800">E-mail</button>
+          <button type="button" data-img="clock" data-say="Keď je ticho, displej ukáže čas. Hodiny zapneš v appke." aria-pressed="false" style="--dot:#8e8e93">Hodiny</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <p class="upd" data-upd hidden></p>
-  <a class="btn" href="NoDi.apk" download>Stiahnuť appku NoDi</a>
-  <p class="note">Verzia <span data-latest></span>. Pre telefóny s Androidom 8 a novším. Appka nie je v Obchode Google Play.</p>
+  <section class="part panel"><div class="wrap">
+    <h2>Telefón dostane správu. Displej ti ju ukáže.</h2>
+    <ol class="steps">
+      <li><h3>Príde upozornenie</h3><p>Hovor, SMS alebo správa z&nbsp;appky, ktorú si vyberieš.</p></li>
+      <li><h3>Appka ho pošle</h3><p>Cez Bluetooth, priamo na displej. Bez internetu.</p></li>
+      <li><h3>Displej ho ukáže</h3><p>Keď ho prečítaš v&nbsp;telefóne, zmizne aj z&nbsp;displeja. Alebo stlač tlačidlo.</p></li>
+    </ol>
+  </div></section>
 
-  <h2>Inštalácia</h2>
-  <ol>
-    <li>Ťukni na <b>Stiahnuť appku NoDi</b>. Ak prehliadač napíše, že súbor môže byť škodlivý, ťukni na <b>Stiahnuť aj tak</b>.</li>
-    <li>Ťukni na stiahnutý súbor <b>NoDi.apk</b> (v upozornení alebo v priečinku Stiahnuté súbory).</li>
-    <li>Ak telefón napíše, že inštalácia z tohto zdroja nie je povolená, ťukni na <b>Nastavenia</b>, zapni <b>Povoliť z tohto zdroja</b> a vráť sa späť.</li>
-    <li>Ťukni na <b>Inštalovať</b>. Ak sa objaví Play Protect, ťukni na <b>Ďalšie podrobnosti</b> → <b>Napriek tomu inštalovať</b>. Ak ponúkne kontrolu appky, môžeš ju povoliť.</li>
-    <li>Otvor appku <b>NoDi</b>, sprievodca ťa prevedie nastavením.</li>
-  </ol>
+  <section class="find">
+    <div><h2>Kde mám telefón?</h2><p>Stlač tlačidlo na displeji štyrikrát rýchlo za sebou. Telefón zazvoní, aj keď je stíšený.</p><p class="sub">Obraz sa dá otočiť, takže displej funguje v&nbsp;zásuvke vľavo aj vpravo.</p></div>
+    <div class="board" data-board="img/sk/find_searching.png"><img src="img/sk/find_searching.png" alt="Displej ukazuje: Hľadám telefón"></div>
+  </section>
 
-  <details>
-    <summary>Ak to nejde</summary>
-    <p><b>Samsung:</b> ak inštaláciu zablokuje <b>Automatický blokovač</b>, otvor Nastavenia → Zabezp. a ochrana osob. údajov → Automatický blokovač, dočasne ho vypni, nainštaluj appku a potom ho zapni späť.</p>
-    <p><b>Xiaomi, Redmi, POCO:</b> telefón appku najprv skontroluje; počkaj na odpočet a ťukni na <b>Inštalovať aj tak</b>. Niekedy chce prihlásenie do Xiaomi účtu.</p>
-    <p><b>OPPO, Realme, OnePlus:</b> po bezpečnostnej kontrole môže chcieť heslo telefónu.</p>
-    <p><b>Huawei, Honor:</b> vypni <b>Čistý režim</b> (Nastavenia → Systém a aktualizácie → Čistý režim).</p>
-    <p><b>Sivý prepínač pri prístupe k notifikáciám</b> (všetky značky, Android 13 a novší): Nastavenia → Aplikácie → NoDi → ⋮ (vpravo hore) → <b>Povoliť obmedzené nastavenia</b> a skús znova.</p>
-    <p><b>Displej po čase prestane ukazovať upozornenia:</b> telefón uspal appku. V nastaveniach batérie daj appke NoDi <b>Bez obmedzení</b>; na Xiaomi, OPPO a Huawei zapni aj <b>automatické spúšťanie</b> a <b>činnosť na pozadí</b>. Postup pre svoju značku nájdeš na <a href="https://dontkillmyapp.com">dontkillmyapp.com</a> (po anglicky).</p>
-    <p>Názvy v menu sa líšia podľa značky a verzie systému.</p>
-  </details>
+  <section class="part panel"><div class="wrap">
+    <h2>Tvoje správy ostanú u&nbsp;teba.</h2>
+    <dl class="facts">
+      <div><dt>Bez internetu</dt><dd>Appka nemá prístup na internet, nemá teda ako správy niekam odoslať.</dd></div>
+      <div><dt>Len tvoje telefóny</dt><dd>Displej prijme upozornenia len zo spárovaného telefónu, spojenie je šifrované.</dd></div>
+      <div><dt>Súkromný režim</dt><dd>Na displeji je len meno, bez textu správy. Na novom displeji je zapnutý, vypneš ho v&nbsp;appke.</dd></div>
+    </dl>
+    <p class="more"><a href="sukromie.html" data-in>Podrobne o súkromí</a></p>
+  </div></section>
 
-  <h2>Spárovanie displeja</h2>
-  <ol>
-    <li>Zapoj displej do USB. Nový displej ukáže <b>KROK 1 z 2</b>.</li>
-    <li>V appke ťukni na <b>Spárovať displej</b> (alebo <b>Pridať displej</b>), potom na <b>Hľadať displej</b> a vyber označenie, ktoré vidíš na displeji (napr. NoDi F39A).</li>
-    <li>Displej ukáže kód (<b>KROK 2 z 2</b>). Zadaj ho v okne, ktoré otvorí telefón.</li>
-  </ol>
+  <section class="part"><div class="wrap">
+    <h2>Nastav si to po svojom.</h2>
+    <dl class="facts">
+      <div><dt>Vybrané appky</dt><dd>Len tie, ktoré chceš vidieť.</dd></div>
+      <div><dt>Nočný režim</dt><dd>V&nbsp;noci tma, cez víkend iný čas.</dd></div>
+      <div><dt>Farby a&nbsp;jas</dt><dd>Všetky farby si vyberieš podľa seba.</dd></div>
+      <div><dt>Viac displejov</dt><dd>Jeden telefón zvládne až štyri.</dd></div>
+      <div><dt>Viac telefónov</dt><dd>Jeden displej zvládne až tri.</dd></div>
+      <div><dt>Aktualizácie</dt><dd>Prídu s&nbsp;appkou, nahrajú sa cez Bluetooth.</dd></div>
+    </dl>
+  </div></section>
 
-  <a class="doc" href="NoDi-prezentacia.pdf">Prezentácia o NoDi<span>Čo displej ukazuje a ako začať. PDF, 0,5 MB.</span></a>
+  <section class="part panel"><div class="wrap">
+    <h2>Celé NoDi za 73&nbsp;sekúnd</h2>
+    <video controls preload="none" playsinline poster="video/poster-sk.jpg" src="video/NoDi-video.mp4" aria-label="Video o NoDi, 73 sekúnd, s hudbou"></video>
+  </div></section>
+
+  <section class="part"><div class="wrap spec">
+    <h2>Čo vedieť vopred</h2>
+    <dl class="rows">
+      <div><dt>Telefón</dt><dd>Android 8 a&nbsp;novší. iPhone nie je podporovaný.</dd></div>
+      <div><dt>Napájanie</dt><dd>USB-A, z&nbsp;nabíjačky alebo počítača. Batériu nemá.</dd></div>
+      <div><dt>Displej</dt><dd>1,14″, farebný, 240 × 135 bodov</dd></div>
+      <div><dt>Rozmery</dt><dd>4,5 × 2,5 × 0,9 cm bez konektora</dd></div>
+      <div><dt>Dosah</dt><dd>Bluetooth, približne do 10&nbsp;m. Steny ho skracujú.</dd></div>
+      <div><dt>Inštalácia</dt><dd>Appka sa sťahuje z&nbsp;tejto stránky, nie je v&nbsp;Google Play.</dd></div>
+    </dl>
+  </div></section>
+
+  <section class="part panel"><div class="wrap">
+    <h2>Chceš NoDi alebo máš otázku?</h2>
+    <p>Napíš na <a href="mailto:boromir0369@gmail.com">boromir0369@gmail.com</a>. Na cenu a&nbsp;dostupnosť sa opýtaj tiež tu.</p>
+  </div></section>
 </main>
-<main lang="en" data-lang="en" hidden>
-  <h1>NoDi</h1>
-  <p class="lead">The app for the notification display: calls, SMS and notifications from your phone on a small display.</p>
+<footer class="foot">
+  <span>Kontakt: <a href="mailto:boromir0369@gmail.com">boromir0369@gmail.com</a></span>
+  <a href="pomoc.html" data-in>Pomoc</a> <a href="sukromie.html" data-in>Súkromie</a> <a href="NoDi-prezentacia.pdf">Prezentácia (PDF)</a>
+</footer>
+</div>
+<div data-lang="en" lang="en" data-title="NoDi – notification display" hidden>
+<header class="top">
+  <a class="logo" href="index.html" data-in><img src="icon.svg" alt="">NoDi</a>
+  <a href="pomoc.html" data-in>Help</a>
+  <a href="sukromie.html" data-in>Privacy</a>
+  <a href="?lang=sk" data-set="sk" lang="sk">Slovensky</a>
+</header>
+<p class="upd" data-upd hidden></p>
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Notifications at a&nbsp;glance.</h1>
+      <p class="lead">A small display on your desk shows who is calling and who is writing. Your phone can stay in your pocket.</p>
+      <a class="button" href="NoDi.apk" download>Download the NoDi app</a>
+      <p class="small sub">Version <span data-latest></span> for Android 8 or newer.<br><a href="pomoc.html#instalacia" data-in>How to install the app</a></p>
+    </div>
+    <div class="hero-demo">
+      <div class="board" data-board="img/en/call.png"><img src="img/en/call.png" alt="Call: The red frame flashes while the phone rings."></div>
+      <div class="pick">
+        <p class="sub" aria-live="polite">The red frame flashes while the phone rings.</p>
+        <div role="group" aria-label="Try what the display shows">
+          <button type="button" data-img="call" data-say="The red frame flashes while the phone rings." aria-pressed="true" style="--dot:#38D66B">Call</button>
+          <button type="button" data-img="missed" data-say="Waits on the display. You set how long in the app." aria-pressed="false" style="--dot:#FF4D4D">Missed call</button>
+          <button type="button" data-img="whatsapp" data-say="Each app has its own colour." aria-pressed="false" style="--dot:#25A366">WhatsApp</button>
+          <button type="button" data-img="sms" data-say="See who wrote to you." aria-pressed="false" style="--dot:#4A9DFF">SMS</button>
+          <button type="button" data-img="email" data-say="Sender and subject, for example from Gmail." aria-pressed="false" style="--dot:#F5A800">Email</button>
+          <button type="button" data-img="clock" data-say="When all is quiet, the display shows the time. Turn the clock on in the app." aria-pressed="false" style="--dot:#8e8e93">Clock</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <p class="upd" data-upd hidden></p>
-  <a class="btn" href="NoDi.apk" download>Download the NoDi app</a>
-  <p class="note">Version <span data-latest></span>. For phones with Android 8 or newer. The app is not on Google Play.</p>
+  <section class="part panel"><div class="wrap">
+    <h2>Your phone gets a message. The display shows it.</h2>
+    <ol class="steps">
+      <li><h3>A notification arrives</h3><p>A call, an SMS or a message from an app you choose.</p></li>
+      <li><h3>The app sends it</h3><p>Over Bluetooth, straight to the display. No internet.</p></li>
+      <li><h3>The display shows it</h3><p>Read it on your phone and it disappears from the display too. Or press the button.</p></li>
+    </ol>
+  </div></section>
 
-  <h2>Installation</h2>
-  <ol>
-    <li>Tap <b>Download the NoDi app</b>. If the browser warns that the file might be harmful, tap <b>Download anyway</b>.</li>
-    <li>Tap the downloaded file <b>NoDi.apk</b> (in the notification or in the Downloads folder).</li>
-    <li>If the phone says installing from this source is not allowed, tap <b>Settings</b>, turn on <b>Allow from this source</b> and go back.</li>
-    <li>Tap <b>Install</b>. If Play Protect appears, tap <b>More details</b> → <b>Install anyway</b>. If it offers to scan the app, you can allow it.</li>
-    <li>Open the <b>NoDi</b> app, the setup guide will walk you through.</li>
-  </ol>
+  <section class="find">
+    <div><h2>Where’s my phone?</h2><p>Press the button on the display four times quickly. Your phone rings, even when it’s on silent.</p><p class="sub">The picture can be turned around, so the display works in a socket on the left or on the right.</p></div>
+    <div class="board" data-board="img/en/find_searching.png"><img src="img/en/find_searching.png" alt="The display shows: Looking for phone"></div>
+  </section>
 
-  <details>
-    <summary>If it doesn't work</summary>
-    <p><b>Samsung:</b> if <b>Auto Blocker</b> blocks the installation, open Settings → Security and privacy → Auto Blocker, turn it off for a moment, install the app and turn it back on.</p>
-    <p><b>Xiaomi, Redmi, POCO:</b> the phone checks the app first; wait for the countdown and tap <b>Install anyway</b>. It may ask you to sign in to a Xiaomi account.</p>
-    <p><b>OPPO, Realme, OnePlus:</b> after the security check it may ask for the phone's password.</p>
-    <p><b>Huawei, Honor:</b> turn off <b>Pure mode</b> (Settings → System &amp; updates → Pure mode).</p>
-    <p><b>Notification access switch is greyed out</b> (all brands, Android 13 and newer): Settings → Apps → NoDi → ⋮ (top right) → <b>Allow restricted settings</b>, then try again.</p>
-    <p><b>The display stops showing notifications after a while:</b> the phone put the app to sleep. In the battery settings set NoDi to <b>Unrestricted</b>; on Xiaomi, OPPO and Huawei also turn on <b>autostart</b> and <b>background activity</b>. Steps for your brand are on <a href="https://dontkillmyapp.com">dontkillmyapp.com</a>.</p>
-    <p>Menu names differ by brand and system version.</p>
-  </details>
+  <section class="part panel"><div class="wrap">
+    <h2>Your messages stay with you.</h2>
+    <dl class="facts">
+      <div><dt>No internet</dt><dd>The app has no internet access, so it has no way to send your messages anywhere.</dd></div>
+      <div><dt>Only your phones</dt><dd>The display accepts notifications only from a paired phone, over an encrypted connection.</dd></div>
+      <div><dt>Private mode</dt><dd>The display shows only the name, not the message. It is on for a new display, you can turn it off in the app.</dd></div>
+    </dl>
+    <p class="more"><a href="sukromie.html" data-in>More about privacy</a></p>
+  </div></section>
 
-  <h2>Pairing the display</h2>
-  <ol>
-    <li>Plug the display into USB. A new display shows <b>STEP 1 of 2</b>.</li>
-    <li>In the app tap <b>Pair a display</b> (or <b>Add a display</b>), then <b>Find display</b> and select the label you see on the display (e.g. NoDi F39A).</li>
-    <li>The display shows a code (<b>STEP 2 of 2</b>). Enter it in the window the phone opens.</li>
-  </ol>
+  <section class="part"><div class="wrap">
+    <h2>Make it yours.</h2>
+    <dl class="facts">
+      <div><dt>Chosen apps</dt><dd>Only the ones you want to see.</dd></div>
+      <div><dt>Night mode</dt><dd>Dark at night, other hours at weekends.</dd></div>
+      <div><dt>Colours and brightness</dt><dd>You pick every colour.</dd></div>
+      <div><dt>More displays</dt><dd>One phone works with up to four.</dd></div>
+      <div><dt>More phones</dt><dd>One display works with up to three.</dd></div>
+      <div><dt>Updates</dt><dd>They come with the app and install over Bluetooth.</dd></div>
+    </dl>
+  </div></section>
 
-  <a class="doc" href="NoDi-presentation-en.pdf">NoDi presentation<span>What the display shows and how to start. PDF, 0.5 MB.</span></a>
+  <section class="part panel"><div class="wrap">
+    <h2>All of NoDi in 73&nbsp;seconds</h2>
+    <video controls preload="none" playsinline poster="video/poster-en.jpg" src="video/NoDi-video-en.mp4" aria-label="Video about NoDi, 73 seconds, with music"></video>
+  </div></section>
+
+  <section class="part"><div class="wrap spec">
+    <h2>Good to know first</h2>
+    <dl class="rows">
+      <div><dt>Phone</dt><dd>Android 8 or newer. iPhone is not supported.</dd></div>
+      <div><dt>Power</dt><dd>USB-A, from a charger or a computer. No battery.</dd></div>
+      <div><dt>Display</dt><dd>1.14″, colour, 240 × 135 pixels</dd></div>
+      <div><dt>Size</dt><dd>4.5 × 2.5 × 0.9 cm without the plug</dd></div>
+      <div><dt>Range</dt><dd>Bluetooth, up to about 10&nbsp;m. Walls shorten it.</dd></div>
+      <div><dt>Installation</dt><dd>The app is downloaded from this page. It is not on Google Play.</dd></div>
+    </dl>
+  </div></section>
+
+  <section class="part panel"><div class="wrap">
+    <h2>Want a NoDi or have a question?</h2>
+    <p>Write to <a href="mailto:boromir0369@gmail.com">boromir0369@gmail.com</a>. You can ask about price and availability there too.</p>
+  </div></section>
 </main>
+<footer class="foot">
+  <span>Contact: <a href="mailto:boromir0369@gmail.com">boromir0369@gmail.com</a></span>
+  <a href="pomoc.html" data-in>Help</a> <a href="sukromie.html" data-in>Privacy</a> <a href="NoDi-presentation-en.pdf">Presentation (PDF)</a>
+</footer>
+</div>
+<script src="js/board.js"></script>
+<script src="js/site.js"></script>
 <script>
-  // jazyk podľa prehliadača (slovenčina aj pre češtinu), dá sa prepnúť odkazmi hore
-  function show(l) {
-    document.querySelectorAll('main').forEach(m => m.hidden = m.dataset.lang !== l);
-    document.documentElement.lang = l;
-    document.title = l === 'sk' ? 'NoDi – notifikačný displej' : 'NoDi – notification display';
-  }
   const q = new URLSearchParams(location.search);
-  const pref = (navigator.languages || [navigator.language || 'en']).map(x => x.slice(0, 2));
-  const qlang = q.get('lang');
-  show(qlang === 'sk' || qlang === 'en' ? qlang : pref.find(x => x === 'sk' || x === 'cs') ? 'sk' : 'en');
-
   // Kontrola aktualizácie: appka otvorí stránku s ?v=<svoja verzia>.
   // PRI VYDANÍ NOVEJ APPKY zmeň LATEST na verziu súboru NoDi.apk.
   const LATEST = '1.5.0';
@@ -127,15 +214,13 @@
   if (v && /^\d+\.\d+\.\d+$/.test(v)) {
     const isNew = num(LATEST) > num(v);
     document.querySelectorAll('[data-upd]').forEach(p => {
-      const sk = p.closest('main').dataset.lang === 'sk';
+      const sk = p.closest('[data-lang]').dataset.lang === 'sk';
       p.textContent = isNew
         ? (sk ? `Je nová verzia ${LATEST} (máš ${v}). Stiahni ju a nainštaluj cez starú, nastavenia ostanú.` : `New version ${LATEST} is available (you have ${v}). Download it and install it over the old one, your settings stay.`)
         : (sk ? `Máš najnovšiu verziu (${v}).` : `You have the latest version (${v}).`);
-      p.style.color = isNew ? 'var(--accent)' : 'var(--sub)';
       p.hidden = false;
     });
   }
-  document.querySelectorAll('[data-set]').forEach(a => a.onclick = e => { e.preventDefault(); show(a.dataset.set); });
 </script>
 </body>
 </html>
